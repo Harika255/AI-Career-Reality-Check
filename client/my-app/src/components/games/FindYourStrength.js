@@ -101,7 +101,6 @@ const FindYourStrength = () => {
   if (showResult) {
     const bars = getBars();
     const timeTaken = Math.round((Date.now() - startTime) / 1000);
-    const total = Object.values(scores).reduce((a, b) => a + b, 0);
     const maxScore = questions.length;
     const badge = getBadge();
 

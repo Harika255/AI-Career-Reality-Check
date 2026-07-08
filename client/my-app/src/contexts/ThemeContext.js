@@ -5,7 +5,7 @@ const ThemeContext = createContext();
 export const useTheme = () => useContext(ThemeContext);
 
 export const ThemeProvider = ({ children }) => {
-  const [theme, setTheme] = useState('mint');
+  const [theme] = useState('mint');
 
   useEffect(() => {
     // Always apply mint theme
