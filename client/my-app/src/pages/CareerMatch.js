@@ -66,7 +66,7 @@ const skillGapData = {
 
 export default function CareerMatch() {
   const [results, setResults] = useState([]);
-  const [selectedCareer] = useState(null);
+  const [selectedCareer, setSelectedCareer] = useState(null);
   const [skillRatings, setSkillRatings] = useState({});
   const navigate = useNavigate();
 

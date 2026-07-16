@@ -9,7 +9,7 @@ const GameResult = ({ gameName, score, maxScore, timeTaken, badge, feedback, onP
     saveGameResult(gameName || 'Unknown Game', score, timeTaken);
     const timer = setTimeout(() => setShowConfetti(false), 3000);
     return () => clearTimeout(timer);
-  }, [gameName, score, timeTaken]);
+  }, []);
 
   const percentage = Math.round((score / maxScore) * 100);
 

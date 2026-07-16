@@ -1,8 +1,9 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 const Dashboard = () => {
   const user = localStorage.getItem('user') || 'Guest';
+  const navigate = useNavigate();
   const lastResult = JSON.parse(localStorage.getItem('careerResults') || '[]');
   const lastCareer = lastResult.length > 0 ? lastResult[lastResult.length - 1].career : null;
 
