@@ -32,7 +32,6 @@ const CareerPathSimulator = () => {
   const [phase, setPhase] = useState('title'); // 'title' | 'modal' | 'playing' | 'result'
   const [currentQ, setCurrentQ] = useState(0);
   const [scores, setScores] = useState({ developer: 0, analyst: 0, designer: 0, manager: 0 });
-  const [showResult, setShowResult] = useState(false);
   const [startTime] = useState(Date.now());
 
   const handleAnswer = (category) => {
@@ -41,7 +40,6 @@ const CareerPathSimulator = () => {
     if (currentQ < scenarios.length - 1) {
       setCurrentQ(currentQ + 1);
     } else {
-      setShowResult(true);
       setPhase('result');
     }
   };
@@ -61,7 +59,6 @@ const CareerPathSimulator = () => {
   const reset = () => {
     setCurrentQ(0);
     setScores({ developer: 0, analyst: 0, designer: 0, manager: 0 });
-    setShowResult(false);
     setPhase('title');
   };
 
