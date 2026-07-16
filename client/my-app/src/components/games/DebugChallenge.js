@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import GameTitleScreen from './GameTitleScreen';
 import GameModal from './GameModal';
 import GameResult from './GameResult';
@@ -40,6 +40,23 @@ const DebugChallenge = () => {
   const [startTime, setStartTime] = useState(null);
   const timerRef = useRef(null);
 
+  const handleAnswer = useCallback((index) => {
+    clearInterval(timerRef.current);
+
+    if (index === questions[currentQ].correct) {
+      setScore(score + 10);
+    } else if (index !== -1) {
+      setShake(true);
+      setTimeout(() => setShake(false), 500);
+    }
+
+    if (currentQ < questions.length - 1) {
+      setCurrentQ(currentQ + 1);
+    } else {
+      setShowResult(true);
+    }
+  }, [currentQ, score]);
+
   useEffect(() => {
     if (started && !showResult) {
       setTimeLeft(TIME_PER_QUESTION);
@@ -55,29 +72,12 @@ const DebugChallenge = () => {
       }, 1000);
     }
     return () => clearInterval(timerRef.current);
-  }, [started, currentQ, showResult]);
+  }, [started, currentQ, showResult, handleAnswer]);
 
   const handleStart = () => {
     setPhase('playing');
     setStarted(true);
     setStartTime(Date.now());
-  };
-
-  const handleAnswer = (index) => {
-    clearInterval(timerRef.current);
-
-    if (index === questions[currentQ].correct) {
-      setScore(score + 10);
-    } else if (index !== -1) {
-      setShake(true);
-      setTimeout(() => setShake(false), 500);
-    }
-
-    if (currentQ < questions.length - 1) {
-      setCurrentQ(currentQ + 1);
-    } else {
-      setShowResult(true);
-    }
   };
 
   const reset = () => {
